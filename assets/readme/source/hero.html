@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- The source of assets/readme/hero.png: Demiurge's own icon and name, beside a small copy of the app's flow graph. Exported with Chromium at 2×. -->
+<html><head><meta charset="utf-8"><style>
+  body { margin: 0; background: transparent; }
+  .hero { position: relative; width: 1200px; height: 400px; background: #141416; border-radius: 24px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; color: #f5f5f7; }
+  .icon { position: absolute; left: 48px; top: 56px; width: 132px; height: 132px; border-radius: 30px; }
+  .eyebrow { position: absolute; left: 204px; top: 66px; font: 18px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 2px; color: #b4b7bd; }
+  .name { position: absolute; left: 200px; top: 92px; font-size: 76px; font-weight: 700; letter-spacing: -1px; }
+  .line1 { position: absolute; left: 50px; top: 220px; font-size: 28px; font-weight: 600; }
+  .line2 { position: absolute; left: 50px; top: 264px; font-size: 22px; color: #b4b7bd; line-height: 32px; }
+  .chips { position: absolute; left: 50px; top: 338px; display: flex; gap: 12px; font: 18px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .chip { padding: 6px 16px; border-radius: 19px; box-shadow: inset 0 0 0 1.5px #33343a; }
+  .chip.on { color: #7cb8ff; background: rgba(124,184,255,.14); box-shadow: inset 0 0 0 1.5px #7cb8ff; }
+  svg { position: absolute; left: 0; top: 0; }
+</style></head><body>
+<div class="hero">
+  <svg width="1200" height="400" viewBox="0 0 1200 400"><defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b4b7bd"/>
+    </marker>
+    <marker id="arrow-return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff8fb1"/>
+    </marker>
+  </defs><g id="flow-graph" font-family="-apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', 'Segoe UI', sans-serif">
+    <!-- the app's role node: name, brain, and the two lines (做什麼 / 交出) -->
+    <g id="node-req" transform="translate(684 48)">
+      <rect width="212" height="116" rx="12" fill="#232328" stroke="#33343a" stroke-width="1.5"/>
+      <text x="16" y="34" font-size="22" font-weight="700" fill="#f5f5f7">需求</text>
+      <text x="16" y="62" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7cb8ff">claude · 常駐</text>
+      <text x="16" y="94" font-size="18" fill="#b4b7bd">做什麼：拆成小項目</text>
+    </g>
+
+    <g id="node-build" transform="translate(940 48)">
+      <rect width="212" height="116" rx="12" fill="#232328" stroke="#7cb8ff" stroke-width="2"/>
+      <text x="16" y="34" font-size="22" font-weight="700" fill="#f5f5f7">實作</text>
+      <rect x="112" y="14" width="86" height="28" rx="14" fill="none" stroke="#33343a" stroke-width="1.5"/>
+      <text x="155" y="34" font-size="18" text-anchor="middle" fill="#b4b7bd">一次性</text>
+      <text x="16" y="62" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7cb8ff">codex · high</text>
+      <text x="16" y="94" font-size="18" fill="#b4b7bd">子代理 3 → 把關者</text>
+    </g>
+
+    <g id="node-test" transform="translate(940 236)">
+      <rect width="212" height="116" rx="12" fill="#232328" stroke="#33343a" stroke-width="1.5"/>
+      <text x="16" y="34" font-size="22" font-weight="700" fill="#f5f5f7">測試</text>
+      <text x="16" y="62" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7cb8ff">agy · 一次性</text>
+      <text x="16" y="94" font-size="18" fill="#b4b7bd">交給 你看</text>
+    </g>
+
+    <g id="node-you" transform="translate(684 236)">
+      <rect width="212" height="116" rx="12" fill="#232328" stroke="#ff8fb1" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="16" y="34" font-size="22" font-weight="700" fill="#f5f5f7">你看</text>
+      <text x="16" y="62" font-size="18" fill="#b4b7bd">等使用者審的關卡</text>
+      <rect x="16" y="74" width="122" height="28" rx="14" fill="#ff8fb1" fill-opacity="0.16"/>
+      <text x="77" y="94" font-size="18" text-anchor="middle" fill="#ff8fb1">需要你 · 1</text>
+    </g>
+
+    <!-- handoff lines; the return line is dashed, as on the app's graph -->
+    <path d="M896 106 L934 106" stroke="#b4b7bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1080 164 L1080 230" stroke="#b4b7bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M940 294 L902 294" stroke="#b4b7bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1010 230 L1010 170" stroke="#ff8fb1" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow-return)"/>
+    <text x="1000" y="206" font-size="18" text-anchor="end" fill="#ff8fb1">測試沒過</text>
+  </g></svg>
+  <img class="icon" src="demiurge-icon-1024.png" alt="">
+  <div class="eyebrow">macOS · AI CODING TEAM</div>
+  <div class="name">Demiurge</div>
+  <div class="line1">把 claude、codex、agy 組成一個團隊</div>
+  <div class="line2">Leader 排流程，app 用程式推進每一關，<br>你只在「需要你」的時候出手。</div>
+  <div class="chips"><span class="chip on">claude · codex · agy</span><span class="chip">Apple 晶片</span><span class="chip">免費使用</span></div>
+</div>
+</body></html>

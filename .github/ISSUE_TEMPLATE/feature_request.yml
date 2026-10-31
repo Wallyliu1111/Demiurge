@@ -1,0 +1,17 @@
+name: 功能建議
+description: 想要 Demiurge 多做一件事
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解決什麼
+      description: 現在哪裡不方便、你怎麼繞過它
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你希望它怎麼做
+    validations:
+      required: true
