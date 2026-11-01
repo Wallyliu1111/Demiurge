@@ -44,13 +44,16 @@ Demiurge 不含任何模型或訂閱：代理用的是你自己安裝、登入�
 
 ## 安裝
 
-1. 到 [Releases](https://github.com/Wallyliu1111/Demiurge/releases/latest) 下載 `Demiurge-<版本>-mac-arm64.zip`。想核對檔案的話，同一頁有 `.sha256`。
-2. 打開 zip，把 `Demiurge.app` 拖進「應用程式」資料夾。
-3. 第一次打開：Demiurge 還沒經過 Apple 公證，macOS 會擋下來。
-   - 在「應用程式」裡對 Demiurge 按右鍵 →「打開」→ 再按一次「打開」。
-   - 如果還是打不開：到「系統設定」→「隱私權與安全性」，往下找到 Demiurge，按「強制打開」。
+1. 到 [Releases](https://github.com/Wallyliu1111/Demiurge/releases/latest) 下載 `Demiurge-<版本>-mac-arm64.dmg`。想核對檔案的話，同一頁有 `.sha256`。
+2. 打開 dmg，把 Demiurge 拖進旁邊的「應用程式」資料夾，再退出 dmg。
+3. 第一次打開：Demiurge 還沒經過 Apple 公證，macOS 會說「無法驗證是否包含惡意軟體」。
+   1. 在跳出的視窗按「完成」（不要丟到垃圾桶）。
+   2. 打開「系統設定」→「隱私權與安全性」，往下捲，在「已阻擋 Demiurge」旁邊按「強制打開」。
+   3. 輸入 Mac 的密碼，再按一次「打開」。之後就能正常打開。
 
-也可以在終端機移除下載標記：
+v0.1.0 的安裝檔是 zip：解壓縮後把 `Demiurge.app` 拖進「應用程式」，其他步驟一樣。
+
+也可以在終端機移除下載標記，就不會被擋：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Demiurge.app
@@ -59,7 +62,7 @@ xattr -dr com.apple.quarantine /Applications/Demiurge.app
 核對下載的檔案（跟 `.sha256` 裡的值比）：
 
 ```bash
-shasum -a 256 ~/Downloads/Demiurge-*-mac-arm64.zip
+shasum -a 256 ~/Downloads/Demiurge-*-mac-arm64.dmg
 ```
 
 ## 更新與移除
@@ -99,6 +102,6 @@ Demiurge 可以免費下載、使用，作者保留所有權利。不提供原�
 **Demiurge** is a macOS app that turns the coding-agent CLIs on your Mac — Claude Code (`claude`), OpenAI Codex (`codex`) and Google Antigravity (`agy`) — into a team. A Leader proposes a workflow, you approve it, and the app moves the work from stage to stage; you step in only when something needs you. It ships no model or subscription: the agents use the CLIs you installed and signed in to.
 
 - **Requires** an Apple-silicon Mac and at least one of the three CLIs, installed and signed in. The interface is in Traditional Chinese.
-- **Install**: download `Demiurge-<version>-mac-arm64.zip` from [Releases](https://github.com/Wallyliu1111/Demiurge/releases/latest), move `Demiurge.app` to Applications, and open it with right-click → Open (the app is not notarized yet).
+- **Install**: download `Demiurge-<version>-mac-arm64.dmg` from [Releases](https://github.com/Wallyliu1111/Demiurge/releases/latest) and drag Demiurge onto Applications. The app is not notarized yet: the first time, open it from System Settings → Privacy & Security → Open Anyway.
 - **Privacy**: Demiurge collects no usage data. Prompts go from each CLI to its own provider.
 - **License**: free to use; all rights reserved; no source code is published. See [LICENSE.md](./LICENSE.md).
