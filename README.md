@@ -1,107 +1,226 @@
-<p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="Demiurge：把 claude、codex、agy 組成一個團隊。Leader 排流程，app 用程式推進每一關，你只在需要你的時候出手。">
-</p>
+<a id="readme-top"></a>
 
-<p align="center">
-  <a href="https://github.com/Wallyliu1111/Demiurge/releases/latest"><b>下載最新版</b></a>
-  ·
-  <a href="./CHANGELOG.md">更新紀錄</a>
-  ·
-  <a href="https://github.com/Wallyliu1111/Demiurge/issues">回報問題</a>
-  ·
-  <a href="#english">English</a>
-</p>
+<!-- PROJECT SHIELDS -->
+[![Release][release-shield]][release-url]
+[![Downloads][downloads-shield]][release-url]
+[![Issues][issues-shield]][issues-url]
+[![Stars][stars-shield]][stars-url]
+![macOS · Apple silicon][platform-shield]
+![Early access · free][early-access-shield]
 
-Demiurge 是一個 macOS app，把你電腦上的 coding agent CLI 組成一個團隊。支援三家：Claude Code（`claude`）、OpenAI Codex（`codex`）、Google Antigravity（`agy`）。每位代理有名字、職位、大腦和工作資料夾，會互相交棒；要你決定的事，都集中在同一個地方。
+<!-- PROJECT LOGO -->
+<br />
+<div align="center">
+  <a href="https://github.com/Wallyliu1111/Demiurge">
+    <img src="images/logo.png" alt="Demiurge logo" width="96" height="96">
+  </a>
 
-Demiurge 不含任何模型或訂閱：代理用的是你自己安裝、登入的 CLI，費用照各家的方案計算。
+  <h3 align="center">Demiurge</h3>
 
-<p align="center">
-  <img src="./assets/readme/proof.png" width="100%" alt="三張真實畫面：流程圖上一次性關卡掛兩個子代理、側邊列出每個子代理的結論；審批與提問頁依原因分成四組；已封存的專案只看不動">
-</p>
+  <p align="center">
+    Different AIs. One project. One team.
+    <br />
+    <a href="https://github.com/Wallyliu1111/Demiurge/releases/latest"><strong>Download for Mac »</strong></a>
+    <br />
+    <br />
+    <a href="#demo">Watch the demo</a>
+    &middot;
+    <a href="https://github.com/Wallyliu1111/Demiurge/issues/new?template=bug_report.yml">Report a bug</a>
+    &middot;
+    <a href="https://github.com/Wallyliu1111/Demiurge/issues/new?template=feature_request.yml">Request a feature</a>
+  </p>
+</div>
 
-## 功能
+<!-- DEMO VIDEO -->
+<a id="demo"></a>
 
-- **代理團隊**：god（總管）、每個專案一位 Leader、Executor（執行者）和臨時工。每位代理有自己的大腦（CLI＋模型＋思考強度）、工作資料夾和記憶。
-- **流程圖**：Leader 送來流程圖，你核准後，app 用程式一關一關推進。每一關可以是常駐的 Executor，也可以是用完就丟的一次性執行。退回線讓沒過的工作回到上一關。
-- **子代理與把關者**：一次性的關卡可以掛幾個子代理，各看一個面向（例如安全、效能）。結論交給把關者，程式並固定抽驗一份全文。
-- **需要你**：提問、審批、流程暫停、卡住的代理都集中在一頁，依原因分成四組；同一張卡只通知一次。手機推播（ntfy）可以選擇打開。
-- **看得到在做什麼**：每位代理有自己的終端機，或原生模式的對話頁；另外有成果與報告頁，帳本記下每次執行的費用。
-- **封存與還原**：流程和專案都能封存；封存的代理不會再被叫醒，需要時再還原。
+https://github.com/user-attachments/assets/1f3c1a07-3e09-4821-8182-fdc38df61af8
 
-<p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="一輪流程怎麼跑：你說要做什麼、Leader 送流程圖、你核准、程式推進每一關（常駐或一次性，子代理加把關者）、成果與報告">
-</p>
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#updating-and-uninstalling">Updating and uninstalling</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
 
-## 系統需求
+<!-- ABOUT THE PROJECT -->
+## About The Project
 
-- Apple 晶片（M 系列）的 Mac。
-- 至少一家 CLI 已經安裝並登入：
-  - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)（`claude`）
-  - [Codex CLI](https://github.com/openai/codex)（`codex`）
-  - [Antigravity](https://antigravity.google)（`agy`）
-- 介面目前只有繁體中文。
+[![Demiurge: the overview lists six agents on five CLIs: Claude Code, Codex, Antigravity, Hermes and pi][product-screenshot]](#usage)
 
-## 安裝
+Demiurge is a Mac app that turns the coding-agent CLIs on your Mac into one team. You say what the project needs; a Project Agent plans the work as a flow; the app moves the work from stage to stage. You step in only when something needs you.
 
-1. 到 [Releases](https://github.com/Wallyliu1111/Demiurge/releases/latest) 下載 `Demiurge-<版本>-mac-arm64.dmg`。想核對檔案的話，同一頁有 `.sha256`。
-2. 打開 dmg，把 Demiurge 拖進旁邊的「應用程式」資料夾，再退出 dmg。
-3. 第一次打開：Demiurge 還沒經過 Apple 公證，macOS 會說「無法驗證是否包含惡意軟體」。
-   1. 在跳出的視窗按「完成」（不要丟到垃圾桶）。
-   2. 打開「系統設定」→「隱私權與安全性」，往下捲，在「已阻擋 Demiurge」旁邊按「強制打開」。
-   3. 輸入 Mac 的密碼，再按一次「打開」。之後就能正常打開。
+* **One team, many AIs.** A Main Agent, one Project Agent per project, and Execution Agents. Each agent has its own brain (CLI, model and effort level), its own working folder and its own memory. Demiurge works with Claude Code, Codex, Antigravity, Hermes and pi.
+* **Flows the app runs for you.** The Project Agent proposes a flow chart. After you approve it, the app runs each stage, and stages that do not depend on each other run side by side.
+* **Needs you.** Questions, approvals, flows waiting for a decision and stuck agents are gathered in one place, grouped by reason. Each card notifies you once.
+* **See every agent work.** Each agent has its own terminal or chat page.
+* **Keeps going.** When you quit Demiurge, your agents can keep running in the background; when you open it again, it reconnects to them.
 
-v0.1.0 的安裝檔是 zip：解壓縮後把 `Demiurge.app` 拖進「應用程式」，其他步驟一樣。
+Demiurge is in early access: features and screens still change from release to release. See the [changelog](CHANGELOG.md).
 
-也可以在終端機移除下載標記，就不會被擋：
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-```bash
-xattr -dr com.apple.quarantine /Applications/Demiurge.app
-```
+### Built With
 
-核對下載的檔案（跟 `.sha256` 裡的值比）：
+* [![Electron][Electron-shield]][Electron-url]
+* [![React][React-shield]][React-url]
+* [![TypeScript][TypeScript-shield]][TypeScript-url]
+* [![Rust][Rust-shield]][Rust-url]
 
-```bash
-shasum -a 256 ~/Downloads/Demiurge-*-mac-arm64.dmg
-```
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 更新與移除
+<!-- GETTING STARTED -->
+## Getting Started
 
-- **更新**：下載新版，取代「應用程式」裡的 `Demiurge.app`。你的代理和資料不會動。
-- **資料放在哪**：
-  - app 的資料庫和設定在 `~/Library/Application Support/Demiurge/`。
-  - 代理的身分、技能和 clone 下來的專案在 `~/Demiurge/`。
-- **移除**：把 `Demiurge.app` 丟到垃圾桶。要連資料一起刪，再刪上面兩個資料夾。裡面有你所有代理的紀錄，刪了救不回來。
+### Prerequisites
 
-## 隱私
+* A Mac with Apple silicon (M1 or later) running macOS 12 Monterey or later.
+* A Google account, to activate your free Demiurge early-access license.
+* At least one of these agent CLIs, installed and signed in with your own account. Model usage is billed by your own plan with each provider; Demiurge never handles your model accounts or keys.
+  * [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`claude`)
+  * [Codex CLI](https://github.com/openai/codex) (`codex`)
+  * [Antigravity](https://antigravity.google) (`agy`)
+  * [Hermes](https://github.com/NousResearch/hermes-agent) (`hermes`)
+  * [pi](https://github.com/earendil-works/pi/tree/main/packages/coding-agent) (`pi`)
 
-- Demiurge 不收集、也不回傳任何使用資料，資料都存在你的 Mac 上。
-- 代理工作時，提示和需要的檔案內容會由各家 CLI 送到它們的服務（Anthropic、OpenAI、Google），照各家的條款處理。
-- 手機推播預設是關的。打開後，通知會經過你設定的 ntfy 伺服器。
-- 代理做出來的網頁成果，在 app 裡預覽時可能會從公開的 CDN（例如 cdnjs、unpkg、jsdelivr）載入函式庫。
+The interface follows your Mac's language (English or Traditional Chinese). You can change it in Settings; the new language takes effect after Demiurge restarts.
 
-## 已知限制
+### Installation
 
-- 早期版本（0.x），功能和畫面還會改。
-- 還沒經過 Apple 公證，只有 Apple 晶片的版本。
-- 只在開發者自己的 Mac 上測過。真的 CLI 的行為會隨各家更新而變。
-- 各版的變更與注意事項，見 [CHANGELOG.md](./CHANGELOG.md)。
+1. Download `Demiurge-<version>-mac-arm64.dmg` from [Releases](https://github.com/Wallyliu1111/Demiurge/releases/latest). A `.sha256` file on the same page lets you check the download:
+   ```sh
+   shasum -a 256 ~/Downloads/Demiurge-*-mac-arm64.dmg
+   ```
+2. Open the disk image and drag Demiurge onto Applications.
+3. When Demiurge opens for the first time, click **Sign in with Google** to activate your free early-access license, then finish signing in in your browser. Demiurge then asks whether to **Share usage data with the developer** (see [Privacy](#privacy)); click **Continue**.
+4. If you have not yet, sign in to your agent CLIs with your own accounts.
 
-## 回報問題
+### Updating and uninstalling
 
-到 [Issues](https://github.com/Wallyliu1111/Demiurge/issues) 開一張單，選「問題回報」或「功能建議」，填上版本、macOS 版本和用的 CLI。安全問題請不要公開回報，做法見 [SECURITY.md](./SECURITY.md)。
+* **Update:** download the new release and replace `Demiurge.app` in Applications. Your agents and data stay.
+* **Where your data is:** the app's database and settings are in `~/Library/Application Support/Demiurge/`; your agents' identities, skills and cloned projects are in `~/Demiurge/`.
+* **Uninstall:** move `Demiurge.app` to the Trash. To remove your data too, delete the two folders above. They hold the records of all your agents and cannot be recovered.
 
-## 授權
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Demiurge 可以免費下載、使用，作者保留所有權利。不提供原始碼，不得重新散布或反向工程。完整條款見 [LICENSE.md](./LICENSE.md)。
+<!-- USAGE -->
+## Usage
 
----
+1. Start a new chat (⌘N). Under **What are we working on today?**, describe what the project needs, then use **Choose folder** to pick the project's folder.
+2. The Project Agent proposes a flow: who does each stage, with which brain, and who hands work to whom. Check the flow chart, then approve it.
 
-## English
+   ![Approving a flow: the flow chart on the left, the approval card on the right](images/usage-approve-flow.png)
 
-**Demiurge** is a macOS app that turns the coding-agent CLIs on your Mac — Claude Code (`claude`), OpenAI Codex (`codex`) and Google Antigravity (`agy`) — into a team. A Leader proposes a workflow, you approve it, and the app moves the work from stage to stage; you step in only when something needs you. It ships no model or subscription: the agents use the CLIs you installed and signed in to.
+3. The app runs each stage with the agent and brain the flow names. Here, UI (Claude Code) is done, Test (Antigravity) and Review (Codex) ran side by side, and Deploy (pi) is running.
 
-- **Requires** an Apple-silicon Mac and at least one of the three CLIs, installed and signed in. The interface is in Traditional Chinese.
-- **Install**: download `Demiurge-<version>-mac-arm64.dmg` from [Releases](https://github.com/Wallyliu1111/Demiurge/releases/latest) and drag Demiurge onto Applications. The app is not notarized yet: the first time, open it from System Settings → Privacy & Security → Open Anyway.
-- **Privacy**: Demiurge collects no usage data. Prompts go from each CLI to its own provider.
-- **License**: free to use; all rights reserved; no source code is published. See [LICENSE.md](./LICENSE.md).
+   ![A running flow: UI, Test and Review are done; Deploy is running](images/usage-flow-running.png)
+
+4. When an agent has a question or needs your approval, it shows up under **Needs you**. Pick an answer with the 1–9 keys.
+
+   ![Needs you: an agent asks which main color to use for dark mode](images/usage-needs-you.png)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- ROADMAP -->
+## Roadmap
+
+- [x] English interface
+- [ ] A redesigned main window
+- [x] Builds notarized by Apple, so the first launch needs no Open Anyway step
+- [ ] A built-in browser for agents' web work
+
+See the [open issues](https://github.com/Wallyliu1111/Demiurge/issues) for requested features and known issues.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- FEEDBACK -->
+## Feedback
+
+Demiurge's source code is not public, so there are no pull requests. Your feedback still shapes it:
+
+* [Report a bug](https://github.com/Wallyliu1111/Demiurge/issues/new?template=bug_report.yml): include your Demiurge version, macOS version and the CLIs you use.
+* [Request a feature](https://github.com/Wallyliu1111/Demiurge/issues/new?template=feature_request.yml).
+* Security issues: please do not open a public issue. See [SECURITY.md](SECURITY.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- PRIVACY -->
+## Privacy
+
+* Your agents' work stays on your Mac. Demiurge does not collect your conversations, project names, file names or contents, model accounts or keys.
+* To keep your Demiurge license active, Demiurge records your Google account id and email, a random install id, the days you open the app and the app version. This counts how many people use Demiurge. The license server does not store your IP address.
+* If you keep **Share usage data with the developer** on (it is on by default), Demiurge also sends counts: how long it ran each day, how many agents you started, how often each CLI was used and which pages you opened. You can turn it off any time in **Settings → License & privacy**.
+* While agents work, each CLI sends prompts and the file contents it needs to its own provider, under that provider's terms.
+* Phone notifications are off by default.
+
+What is kept, for how long, and how to ask for deletion: see the [Privacy Policy](https://taiwansi.org/demiurge/privacy).
+
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- LICENSE -->
+## License
+
+Demiurge is not open source; use is licensed per Google account. Free during early access. Pricing may change later. Model usage is billed by your own Claude, OpenAI or Google subscription. See the [Terms of Use](LICENSE.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- CONTACT -->
+## Contact
+
+* Email: [wallyliu0108@gmail.com](mailto:wallyliu0108@gmail.com)
+* Discord: [discord.gg/G8gYRp2UxY](https://discord.gg/G8gYRp2UxY)
+
+Project link: [https://github.com/Wallyliu1111/Demiurge](https://github.com/Wallyliu1111/Demiurge)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- ACKNOWLEDGMENTS -->
+## Acknowledgments
+
+* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
+* [Shields.io](https://shields.io)
+* Claude Code, Codex, Antigravity, Hermes and pi are the products and trademarks of their owners. Demiurge is not affiliated with Anthropic, OpenAI or Google.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- MARKDOWN LINKS & IMAGES -->
+[release-shield]: https://img.shields.io/github/v/release/Wallyliu1111/Demiurge?style=for-the-badge
+[release-url]: https://github.com/Wallyliu1111/Demiurge/releases/latest
+[downloads-shield]: https://img.shields.io/github/downloads/Wallyliu1111/Demiurge/total?style=for-the-badge
+[issues-shield]: https://img.shields.io/github/issues/Wallyliu1111/Demiurge.svg?style=for-the-badge
+[issues-url]: https://github.com/Wallyliu1111/Demiurge/issues
+[stars-shield]: https://img.shields.io/github/stars/Wallyliu1111/Demiurge.svg?style=for-the-badge
+[stars-url]: https://github.com/Wallyliu1111/Demiurge/stargazers
+[platform-shield]: https://img.shields.io/badge/macOS-Apple%20silicon-000000?style=for-the-badge&logo=apple&logoColor=white
+[early-access-shield]: https://img.shields.io/badge/early%20access-free-2ea44f?style=for-the-badge
+[product-screenshot]: images/screenshot.png
+[Electron-shield]: https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white
+[Electron-url]: https://www.electronjs.org
+[React-shield]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
+[React-url]: https://react.dev
+[TypeScript-shield]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
+[TypeScript-url]: https://www.typescriptlang.org
+[Rust-shield]: https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white
+[Rust-url]: https://www.rust-lang.org
