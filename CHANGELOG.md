@@ -1,6 +1,23 @@
-# 更新紀錄
+# Changelog · 更新紀錄
+
+Installers for each version are on [Releases](https://github.com/Wallyliu1111/Demiurge/releases). Entries before v0.1.16 are in Traditional Chinese.
 
 每一版的安裝檔在 [Releases](https://github.com/Wallyliu1111/Demiurge/releases)。
+
+## v0.1.16
+
+The first release on GitHub since v0.1.0.
+
+### What's new
+- **English interface.** Demiurge follows your Mac's language (English or Traditional Chinese). You can change it in Settings; the new language takes effect after Demiurge restarts.
+- **Sign in with Google for your Demiurge license.** The first time Demiurge opens, click **Sign in with Google** and finish signing in in your browser. This activates your free Demiurge early-access license. The license is for Demiurge only: model usage is still billed by your own plan with each provider.
+- **Share usage data with the developer.** After you sign in, Demiurge asks whether to share usage counts. It is on by default; you can turn it off any time in **Settings → License & privacy**.
+- **Notarized by Apple.** The first launch needs no Open Anyway step.
+- The installer is `Demiurge-0.1.16-mac-arm64.dmg`, with a `.sha256` file to check the download.
+
+### Good to know
+- When Demiurge starts, and every 6 hours, it compares the model lists of Codex and Antigravity with the ones it knows. If they differ, the Main Agent looks the models up again, using your own CLI quota.
+- Apple silicon only.
 
 ## v0.1.1
 
