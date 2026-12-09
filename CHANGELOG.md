@@ -1,22 +1,28 @@
 # Changelog · 更新紀錄
 
-Installers for each version are on [Releases](https://github.com/Wallyliu1111/Demiurge/releases). Entries before v0.1.16 are in Traditional Chinese.
+Installers for each version are on [Releases](https://github.com/Wallyliu1111/Demiurge/releases). Entries before v0.1.18 are in Traditional Chinese.
 
 每一版的安裝檔在 [Releases](https://github.com/Wallyliu1111/Demiurge/releases)。
 
-## v0.1.16
+## v0.1.18
 
-The first release on GitHub since v0.1.0.
+The first release on GitHub since v0.1.0. v0.1.16 was published briefly and withdrawn; this version replaces it.
 
 ### What's new
 - **English interface.** Demiurge follows your Mac's language (English or Traditional Chinese). You can change it in Settings; the new language takes effect after Demiurge restarts.
 - **Sign in with Google for your Demiurge license.** The first time Demiurge opens, click **Sign in with Google** and finish signing in in your browser. This activates your free Demiurge early-access license. The license is for Demiurge only: model usage is still billed by your own plan with each provider.
 - **Share usage data with the developer.** After you sign in, Demiurge asks whether to share usage counts. It is on by default; you can turn it off any time in **Settings → License & privacy**.
+- **Stronger license protection.** Without a license, Demiurge does not start agents or do any work for them. After you sign in, the same window is ready to use, with no restart.
 - **Notarized by Apple.** The first launch needs no Open Anyway step.
-- The installer is `Demiurge-0.1.16-mac-arm64.dmg`, with a `.sha256` file to check the download.
+- **Esc no longer leaves Claude Code agents busy.** After you press Esc to stop a Claude Code turn, or to leave one of its menus, the agent no longer stays marked as busy. Demiurge checks the screen 2 seconds later and, once the turn has stopped, marks the agent idle.
+- **Claude Code's auto mode screens no longer stall agents.** When Claude Code 2.1.340 shows one of its two auto mode setup screens, Demiurge closes it for Execution Agents. For the Main Agent and Project Agents, it notifies you at the top right instead.
+- **Automatic retries after Claude API errors.** When Claude Code stops on an API error, Demiurge retries after 30 seconds, 2 minutes and 5 minutes. It notifies you only if all three retries fail.
+- **Flows grouped in the sidebar.** When a project has two or more flows, the sidebar and the org chart group Execution Agents by flow, each under a header you can collapse.
+- The installer is `Demiurge-0.1.18-mac-arm64.dmg`, with a `.sha256` file to check the download.
 
 ### Good to know
 - When Demiurge starts, and every 6 hours, it compares the model lists of Codex and Antigravity with the ones it knows. If they differ, the Main Agent looks the models up again, using your own CLI quota.
+- Until you sign in, terminal agents still running in the background from an earlier session keep running, but Demiurge does nothing for them.
 - Apple silicon only.
 
 ## v0.1.1
