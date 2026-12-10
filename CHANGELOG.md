@@ -4,6 +4,12 @@ Installers for each version are on [Releases](https://github.com/Wallyliu1111/De
 
 每一版的安裝檔在 [Releases](https://github.com/Wallyliu1111/Demiurge/releases)。
 
+## v0.1.19
+
+### What's changed
+- **New agents no longer stall at Claude Code's folder-trust question.** In a folder inside a git repository, Claude Code 2.1.340 asks whether to trust the folder and its whole repository. Demiurge now reads this question and answers Yes only when it would also answer for the repository's folder; otherwise it notifies you at the top right and presses nothing. It also reads the question when its key hints are in lower case, as Claude Code 2.1.341's changelog describes.
+- The installer is `Demiurge-0.1.19-mac-arm64.dmg`, with a `.sha256` file to check the download.
+
 ## v0.1.18
 
 The first release on GitHub since v0.1.0. v0.1.16 was published briefly and withdrawn; this version replaces it.
